@@ -1,10 +1,14 @@
-# Explainable Machine Learning Analysis of Developmental GABA Signalling and Excitatory–Inhibitory Imbalance in Autism Spectrum Disorder
+# Explainable Machine Learning Analysis of Developmental GABA Signalling and Excitatory-Inhibitory Imbalance in Autism Spectrum Disorder
 **Author:** Reva Mehta   
-**Status (23 Nov 2026):** dataset selection and quality control in progress. No models have been run yet.
+**Status (3 Dec 2026): pipeline built and tested on a public AQ-10 child screening dataset; applying for access to ABIDE. 
 
 ## Overview
 
 This project looks into whether gene-expression aspects related to developmental GABA signalling, chloride homeostasis, and excitatory-inhibitory (E/I) balance are connected with autism spectrum disorder (ASD) in publicly available human brain transcriptome data. It expands on my undergraduate dissertation, which was a systematic review of how altered GABA signalling, namely KCC2 (SLC12A5) and NKCC1 (SLC12A2) regulation, may lead to E/I imbalance in ASD.
+
+## Project update 
+
+Gene-expression datasets I assessed (e.g. GSE30573, GSE28521) are too small for a robust model (tens of donors). I moved to larger datasets: ABIDE (about 2,000 multi-site neuroimaging scans) as the main target, and a 292-row AQ-10 screening dataset to build and test the pipeline first. The gene-expression work is kept in gene-expression-stage/ as the original plan.
 
 ## Research question
 
@@ -17,6 +21,8 @@ Genes and pathways involved in chloride homeostasis, GABAergic signalling, and e
 ## Data
 
 Public human postmortem brain microarray data from NCBI GEO: GSE28521 (main dataset) and GSE28475 (replication cohort). Raw data are not stored in this repository; the notebooks download them.
+ABIDE I/II (fMRI, ASD vs control): access requested via NITRC/INDI. Raw data is not stored in this repository.
+AQ-10 Child screening data (Thabtah, 292 rows): used to build the pipeline. The class label is a threshold on the AQ-10 total, so models trained on the answers leak the label. This is tested explicitly.
 
 ## Planned methods
 
