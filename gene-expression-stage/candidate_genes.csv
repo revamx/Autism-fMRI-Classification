@@ -1,0 +1,45 @@
+gene_symbol,protein,category,tier,rationale
+SLC12A5,KCC2,Chloride homeostasis,core,Main neuronal chloride extruder; central to the developmental GABA switch
+SLC12A2,NKCC1,Chloride homeostasis,core,Main neuronal chloride importer; central to the developmental GABA switch
+WNK1,WNK1,Chloride homeostasis,extended,Kinase pathway regulating chloride transporter activity
+WNK3,WNK3,Chloride homeostasis,extended,Kinase pathway regulating chloride transporter activity
+STK39,SPAK,Chloride homeostasis,extended,Kinase pathway regulating chloride transporter activity
+OXSR1,OSR1,Chloride homeostasis,extended,Kinase pathway regulating chloride transporter activity
+CLCN2,ClC-2,Chloride homeostasis,extended,Neuronal chloride channel
+GAD1,GAD67,GABA synthesis,core,Enzyme that produces GABA
+GAD2,GAD65,GABA synthesis,core,Enzyme that produces GABA
+SLC6A1,GAT1,GABA transport,extended,GABA reuptake transporter
+SLC6A11,GAT3,GABA transport,extended,GABA reuptake transporter
+ABAT,GABA-T,GABA metabolism,extended,Enzyme that breaks down GABA
+ALDH5A1,SSADH,GABA metabolism,extended,Enzyme in GABA breakdown pathway
+GABRA1,GABA-A alpha1,GABA-A receptor,extended,Inhibitory receptor subunit
+GABRA2,GABA-A alpha2,GABA-A receptor,extended,Inhibitory receptor subunit
+GABRA3,GABA-A alpha3,GABA-A receptor,extended,Inhibitory receptor subunit
+GABRA4,GABA-A alpha4,GABA-A receptor,extended,Inhibitory receptor subunit
+GABRA5,GABA-A alpha5,GABA-A receptor,extended,Inhibitory receptor subunit
+GABRB1,GABA-A beta1,GABA-A receptor,extended,Inhibitory receptor subunit
+GABRB2,GABA-A beta2,GABA-A receptor,extended,Inhibitory receptor subunit
+GABRB3,GABA-A beta3,GABA-A receptor,extended,Inhibitory receptor subunit
+GABRG1,GABA-A gamma1,GABA-A receptor,extended,Inhibitory receptor subunit
+GABRG2,GABA-A gamma2,GABA-A receptor,extended,Inhibitory receptor subunit
+GABRG3,GABA-A gamma3,GABA-A receptor,extended,Inhibitory receptor subunit
+GABBR1,GABA-B R1,GABA-B receptor,extended,Metabotropic inhibitory receptor
+GABBR2,GABA-B R2,GABA-B receptor,extended,Metabotropic inhibitory receptor
+GPHN,Gephyrin,Inhibitory synapse scaffold,extended,Anchors GABA-A receptors at synapses
+ARHGEF9,Collybistin,Inhibitory synapse scaffold,extended,Works with gephyrin at inhibitory synapses
+GRIN1,NMDA GluN1,Glutamate receptor,extended,Excitatory receptor subunit
+GRIN2A,NMDA GluN2A,Glutamate receptor,extended,Excitatory receptor subunit
+GRIN2B,NMDA GluN2B,Glutamate receptor,extended,Excitatory receptor subunit
+GRIA1,AMPA GluA1,Glutamate receptor,extended,Excitatory receptor subunit
+GRIA2,AMPA GluA2,Glutamate receptor,extended,Excitatory receptor subunit
+GRIA3,AMPA GluA3,Glutamate receptor,extended,Excitatory receptor subunit
+GRIA4,AMPA GluA4,Glutamate receptor,extended,Excitatory receptor subunit
+SLC17A7,VGLUT1,Excitatory neuron marker,extended,Vesicular glutamate transporter
+SLC17A6,VGLUT2,Excitatory neuron marker,extended,Vesicular glutamate transporter
+PVALB,Parvalbumin,Interneuron marker,extended,Marker of a major inhibitory interneuron type
+SST,Somatostatin,Interneuron marker,extended,Marker of a major inhibitory interneuron type
+VIP,VIP,Interneuron marker,extended,Marker of a major inhibitory interneuron type
+LHX6,LHX6,Interneuron marker,extended,Developmental interneuron transcription factor
+DLX1,DLX1,Interneuron marker,extended,Developmental interneuron transcription factor
+DLX2,DLX2,Interneuron marker,extended,Developmental interneuron transcription factor
+SLC32A1,VGAT,Inhibitory neuron marker,extended,Vesicular GABA transporter
