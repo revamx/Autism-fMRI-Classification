@@ -1,6 +1,6 @@
 # Explainable Machine Learning Analysis of Developmental GABA Signalling and Excitatory-Inhibitory Imbalance in Autism Spectrum Disorder
 **Author:** Reva Mehta   
-**Status (3 Dec 2026): pipeline built and tested on a public AQ-10 child screening dataset; applying for access to ABIDE. 
+**Status** (3 Dec 2026): pipeline built and tested on a public AQ-10 child screening dataset; applying for access to ABIDE. 
 
 ## Overview
 
