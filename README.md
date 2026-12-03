@@ -4,7 +4,7 @@
 
 ## Overview
 
-This project looks into whether gene-expression aspects related to developmental GABA signalling, chloride homeostasis, and excitatory-inhibitory (E/I) balance are connected with autism spectrum disorder (ASD) in publicly available human datasets. It expands on my undergraduate dissertation, which was a systematic review of how altered GABA signalling, namely KCC2 (SLC12A5) and NKCC1 (SLC12A2) regulation, may lead to E/I imbalance in ASD.
+This project looks into whether biological features related to developmental GABA signalling, chloride homeostasis, and excitatory-inhibitory (E/I) balance are connected with autism spectrum disorder (ASD) in publicly available human datasets. It expands on my undergraduate dissertation, which was a systematic review of how altered GABA signalling, namely KCC2 (SLC12A5) and NKCC1 (SLC12A2) regulation, may lead to E/I imbalance in ASD.
 
 ## Project update 
 
@@ -12,7 +12,7 @@ Gene-expression datasets I assessed (e.g. GSE30573, GSE28521) are too small for 
 
 ## Research question (original gene-expression plan)
 
-Can explainable machine-learning models identify gene-expression features and biological pathways associated with developmental GABA signalling and excitatory–inhibitory imbalance that distinguish ASD from neurotypical brain samples?
+Can explainable machine-learning models identify gene-expression features and biological pathways associated with developmental GABA signalling and excitatory-inhibitory imbalance that distinguish ASD from neurotypical brain samples?
 
 ## Hypothesis (original gene-expression plan)
 
@@ -40,6 +40,8 @@ Original gene-expression plan (GEO: GSE28521, GSE28475): see gene-expression-sta
 - Without the answers the models were at chance, so the background columns carry almost no signal.
 - So this dataset is used only to test the pipeline, and the main analysis will use data where the label is independent of the features.
 
+Code: [02_aq10_baseline.ipynb](02_aq10_baseline.ipynb)
+
 ## Planned methods
 
 1. **Data audit:** check sample counts, diagnosis labels, brain regions, donors with repeated samples, and which panel genes are present on the array.
@@ -50,6 +52,7 @@ Original gene-expression plan (GEO: GSE28521, GSE28475): see gene-expression-sta
 6. **Metrics:** balanced accuracy and ROC-AUC, with variation across repeats.
 7. **Interpretation:** SHAP, permutation importance and how stable each gene's importance is across folds.
 8. **Replication:** repeat the main analysis in the second cohort.
+   
 These steps were written for the gene-expression plan and will be adapted for ABIDE, with site-grouped validation.
 
 ## Limitations
@@ -59,6 +62,8 @@ These steps were written for the gene-expression plan and will be adapted for AB
 - The data are older microarray data and may not measure every panel gene.
 - Gene expression can show association, not mechanism. KCC2 function is also regulated after transcription, which mRNA levels do not capture.
 - Results will be interpreted cautiously and will not be presented as evidence of causation.
+- The AQ-10 is a screening questionnaire, not a diagnosis, and here its label is derived from its own answers, so results show how the pipeline behaves and say nothing about autism.
+- ABIDE is multi-site, so scanner and site differences can mimic group differences, and the participants are mostly older than the stage when the GABA switch occurs. fMRI cannot measure GABA or KCC2 directly.
 
 ## Acknowledgements 
 
