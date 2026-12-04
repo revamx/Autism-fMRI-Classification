@@ -45,16 +45,17 @@ Original gene-expression plan (GEO: GSE28521, GSE28475): see gene-expression-sta
 | Logistic regression (L2, C = 0.001) | 0.69 | 0.75 |
 | XGBoost | 0.65 | 0.71 |
 | Random forest | 0.61 | 0.67 |
+| Logistic regression, nested tuning | 0.68 | 0.74 |
 
 Controls: shuffled labels gave 0.50 balanced accuracy; age + sex alone gave 0.50.
 
 Code: [03_abide_connectivity_baseline.ipynb](03_abide_connectivity_baseline.ipynb)
 
-- Balanced accuracy was 0.61 (random forest), 0.65 (XGBoost) and 0.69 (logistic regression). Chance is 0.50.
+- Balanced accuracy was 0.61 (random forest), 0.65 (XGBoost) and 0.69 (logistic regression, pre-chosen C). Chance is 0.50.
 - Logistic regression's folds ranged from 0.63 to 0.76, so the result depends on which sites are held out.
 - Age + sex alone scored 0.50, and shuffled labels scored 0.50. That argues against demographics as a simple explanation, and against a leakage bug in the pipeline.
-- No model was tuned, so the scores aren't inflated by choosing settings on the test data. The flip side is that they could probably be improved with proper tuning inside the folds.
-
+- The logistic regression was run with nested tuning, and the random forest and XGBoost were not tuned.
+  
 ## Pipeline test: AQ-10 screening data
 
 | Model | Answers + background (AUC) | Background only (AUC) |
@@ -86,10 +87,9 @@ Code: [02_aq10_baseline.ipynb](02_aq10_baseline.ipynb)
 
 ## Next steps (ABIDE)
 
-1. Tune the regularisation strength and model settings inside the training folds (nested cross-validation), so the scores are not inflated by tuning.
-2. Inspect the connections the logistic regression weights most heavily, and check whether they are stable across folds. Region pairs are interpreted cautiously, since CC200 parcels are data-driven and fMRI correlations do not measure GABA.
-3. Test on ABIDE II as an external dataset: train on ABIDE I, test on ABIDE II.
-4. If time allows, compare a small neural network on the connectivity features against the baselines.
+1. Inspect the connections the logistic regression weights most heavily, and check whether they are stable across folds. Region pairs are interpreted cautiously, since CC200 parcels are data-driven and fMRI correlations do not measure GABA.
+2. Test on ABIDE II as an external dataset: train on ABIDE I, test on ABIDE II.
+3. If time allows, compare a small neural network on the connectivity features against the baselines.
 
 ## Limitations
 
@@ -104,7 +104,7 @@ Code: [02_aq10_baseline.ipynb](02_aq10_baseline.ipynb)
 
 **ABIDE analysis**
 - ABIDE is multi-site, so scanner and site differences can mimic group differences, and the participants are mostly older than the stage when the GABA switch occurs. fMRI cannot measure GABA or KCC2 directly.
-- ABIDE results use 5-fold site-grouped cross-validation and untuned models, so the estimates are rough and vary between folds (balanced accuracy 0.63 to 0.76 for logistic regression).
+- ABIDE results use 5-fold site-grouped cross-validation. The random forest and XGBoost were not tuned, so those estimates are rough, and all scores vary between folds (balanced accuracy 0.63 to 0.76 for logistic regression).
 - The signal is modest (about 0.69 balanced accuracy), so these models are not usable as a diagnostic tool.
 - Head motion during scanning is a known confound in resting-state fMRI and has not been measured or controlled for here.
 - Participants in the analysed subset range in age from 6.5 to 58, and about 83% are male, so results may not generalise to girls and women or to younger children.
