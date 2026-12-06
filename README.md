@@ -20,7 +20,8 @@ Genes and pathways involved in chloride homeostasis, GABAergic signalling, and e
 
 ## Current question (ABIDE)
 
-Can resting-state fMRI connectivity features (pairwise correlations between 200 brain regions) distinguish autistic from control participants in sites the model has not seen, and which connections contribute most to that distinction?
+How well do resting-state connectivity classifiers for autism generalise to scanning sites they have not seen, and can simple demographic variables account for their performance? 
+Planned next: which connections contribute most to the classification, and whether they are stable across folds.
 
 This is a data-driven question about connectivity. It does not measure GABA, KCC2 or NKCC1 directly, so any result is read as consistent or inconsistent with altered excitatory-inhibitory balance, not as evidence for it. The original gene-expression question above remains the biological motivation.
 
