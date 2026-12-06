@@ -1,14 +1,14 @@
-# Explainable Machine Learning Analysis of Developmental GABA Signalling and Excitatory-Inhibitory Imbalance in Autism Spectrum Disorder
+# Site-Aware Machine Learning on ABIDE I Resting-State Connectivity in Autism: Validation, Leakage Checks and an Earlier Gene-Expression Stage
 **Author:** Reva Mehta   
 **Status** (4 Dec 2026): pipeline tested on AQ-10 data; baseline models run on ABIDE I (871 participants).
 
 ## Overview
 
-This project looks into whether biological features related to developmental GABA signalling, chloride homeostasis, and excitatory-inhibitory (E/I) balance are connected with autism spectrum disorder (ASD) in publicly available human datasets. It expands on my undergraduate dissertation, which was a systematic review of how altered GABA signalling, namely KCC2 (SLC12A5) and NKCC1 (SLC12A2) regulation, may lead to E/I imbalance in ASD.
+This project began as a plan to test developmental GABA-related genes in public gene-expression data. Those datasets proved too small, so the main analysis now asks whether resting-state fMRI connectivity classifiers for autism hold up when validated on unseen scanning sites. It expands on my undergraduate dissertation, which was a systematic review of how altered GABA signalling, namely KCC2 (SLC12A5) and NKCC1 (SLC12A2) regulation, may lead to E/I imbalance in ASD.
 
 ## Project update 
 
-Gene-expression datasets I assessed (e.g. GSE30573, GSE28521) are too small for a robust model (tens of donors). I moved to larger datasets: ABIDE (about 2,000 scans across ABIDE I and II; ABIDE I used so far) as the main target, and a 292-row AQ-10 screening dataset to build and test the pipeline first. The gene-expression work, including the 44-gene candidate panel, is kept in gene-expression-stage/.
+Gene-expression datasets I assessed (e.g. GSE30573, GSE28521) are too small for a robust model (from 3 vs 3 samples up to a few dozen donors). I moved to larger datasets: ABIDE (about 2,000 scans across ABIDE I and II; ABIDE I used so far) as the main target, and a 292-row AQ-10 screening dataset to build and test the pipeline first. The gene-expression work, including the 44-gene candidate panel, is kept in gene-expression-stage/.
 
 ## Research question (original gene-expression plan)
 
@@ -28,7 +28,7 @@ This is a data-driven question about connectivity. It does not measure GABA, KCC
 
 ABIDE I: phenotypic file from NITRC, and preprocessed scans (CPAC pipeline, CC200 atlas) downloaded with nilearn. ABIDE II not yet used.
 AQ-10 Child screening data (Thabtah, 292 rows): used to build and test the pipeline.
-Original gene-expression plan (GEO: GSE28521, GSE28475): see gene-expression-stage/.
+Original gene-expression plan (GEO: GSE30573, GSE28521): see gene-expression-stage/.
 
 ## How to run
 
@@ -94,9 +94,9 @@ Code: [02_aq10_baseline.ipynb](02_aq10_baseline.ipynb)
 ## Limitations
 
 **Original gene-expression plan**
-- Public ASD brain datasets are small (tens of donors) and mostly adult, so they cannot capture the early developmental GABA switch.
+- Public ASD brain datasets are small (from 3 vs 3 samples up to a few dozen donors) and mostly adult, so they cannot capture the early developmental GABA switch.
 - The same donor can contribute several samples, so all analyses must be grouped by donor.
-- The data are older microarray data and may not measure every panel gene.
+- The datasets are older (one microarray, one small RNA-seq) and may not measure every panel gene.
 - Gene expression can show association, not mechanism. KCC2 function is also regulated after transcription, which mRNA levels do not capture.
 
 **AQ-10 pipeline test**
@@ -106,7 +106,7 @@ Code: [02_aq10_baseline.ipynb](02_aq10_baseline.ipynb)
 - ABIDE is multi-site, so scanner and site differences can mimic group differences, and the participants are mostly older than the stage when the GABA switch occurs. fMRI cannot measure GABA or KCC2 directly.
 - ABIDE results use 5-fold site-grouped cross-validation. The random forest and XGBoost were not tuned, so those estimates are rough, and all scores vary between folds (balanced accuracy 0.63 to 0.76 for logistic regression).
 - The signal is modest (about 0.69 balanced accuracy), so these models are not usable as a diagnostic tool.
-- Head motion during scanning is a known confound in resting-state fMRI and has not been measured or controlled for here.
+- Head motion is a known confound in resting-state fMRI. No additional motion adjustment was applied beyond the CPAC preprocessing, and motion was not examined as a confound here.
 - Participants in the analysed subset range in age from 6.5 to 58, and about 83% are male, so results may not generalise to girls and women or to younger children.
 
 Results will be interpreted cautiously and will not be presented as evidence of causation.
