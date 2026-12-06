@@ -1,4 +1,4 @@
-# Site-Aware Machine Learning on ABIDE I Resting-State Connectivity in Autism: Validation, Leakage Checks and an Earlier Gene-Expression Stage
+# Machine Learning for Autism Classification from Resting-State fMRI Connectivity
 **Author:** Reva Mehta   
 **Status** (4 Dec 2026): pipeline tested on AQ-10 data; baseline models run on ABIDE I (871 participants).
 
